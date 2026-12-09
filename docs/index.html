@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PicHarbour for Windows</title>
+<meta name="description" content="Back up your phone's photos and videos to your own Windows computer, over your home Wi-Fi. Nothing goes to the cloud.">
+<meta property="og:title" content="PicHarbour for Windows">
+<meta property="og:description" content="Back up your phone's photos to your own computer, over your home Wi-Fi.">
+<meta property="og:image" content="https://prasenjitskar.github.io/picharbour-server/img/icon-192.png">
+<meta name="theme-color" content="#0B6B62">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<style>
+  :root {
+    --bg: #F6F8F7; --container: #ECF1EF; --text: #151D1B; --text-var: #45524F; --outline-var: #D3DCD9;
+    --primary: #0B6B62; --on-primary: #FFFFFF; --primary-container: #C9ECE6; --on-primary-container: #00201C;
+    --brand-pic: #4999A5; --brand-harbour: #215468; --brand-wave: #4A9BA8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1413; --container: #18201F; --text: #DCE5E2; --text-var: #AEBCB8; --outline-var: #2E3A38;
+      --primary: #7DD5C9; --on-primary: #00372F; --primary-container: #0F4F48; --on-primary-container: #C6F1EA;
+      --brand-pic: #7DD5C9; --brand-harbour: #E3EEEB; --brand-wave: #4FA9A5;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 24px 48px; }
+  a { color: var(--primary); }
+
+  .brand { display: inline-block; }
+  .brand .words { display: flex; }
+  .brand .mask { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .brand .pic { width: 54px; height: 31px; background: var(--brand-pic); -webkit-mask-image: url(img/wordmark-pic.png); mask-image: url(img/wordmark-pic.png); }
+  .brand .harbour { width: 142px; height: 31px; background: var(--brand-harbour); -webkit-mask-image: url(img/wordmark-harbour.png); mask-image: url(img/wordmark-harbour.png); }
+  .brand .waves { width: 98px; height: 19px; margin: 3px 0 0 48px; background: var(--brand-wave); -webkit-mask-image: url(img/waves.png); mask-image: url(img/waves.png); }
+
+  .hero { display: flex; align-items: center; gap: 40px; padding: 56px 0 40px; }
+  .hero .text { flex: 1; }
+  .hero img { width: 240px; height: auto; flex-shrink: 0; }
+  h1 { font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -0.5px; margin: 0; }
+  .lede { font-size: 19px; color: var(--text-var); margin: 16px 0 0; max-width: 34em; }
+
+  .download { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 32px;
+    border-radius: 999px; background: var(--primary); color: var(--on-primary); text-decoration: none;
+    font-size: 18px; font-weight: 600; transition: box-shadow .15s, transform .15s; }
+  .download:hover { box-shadow: 0 4px 16px rgba(0,0,0,.18); transform: translateY(-1px); }
+  .download:focus-visible { outline: 3px solid var(--brand-pic); outline-offset: 3px; }
+  .download svg { width: 22px; height: 22px; }
+  .fineprint { margin-top: 12px; font-size: 14px; color: var(--text-var); min-height: 21px; }
+  .elsewhere { display: none; margin-top: 32px; padding: 16px 20px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); max-width: 34em; }
+  .elsewhere button { margin-top: 12px; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font: inherit; font-weight: 600; cursor: pointer; }
+  body.not-windows .elsewhere { display: block; }
+  body.not-windows .download, body.not-windows .fineprint { display: none; }
+  body.not-windows .elsewhere { margin-top: 24px; }
+
+  h2 { font-size: 24px; font-weight: 600; margin: 0 0 20px; }
+  section { padding: 32px 0; border-top: 1px solid var(--outline-var); }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 20px; }
+  ol.steps li { counter-increment: s; display: flex; gap: 16px; }
+  ol.steps li::before { content: counter(s); flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--primary-container); color: var(--on-primary-container); display: grid; place-items: center; font-weight: 600; }
+  ol.steps b { display: block; }
+  ol.steps span { color: var(--text-var); }
+
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .point { background: var(--container); border-radius: 16px; padding: 20px; }
+  .point b { display: block; margin-bottom: 4px; }
+  .point span { color: var(--text-var); font-size: 15px; }
+
+  footer { padding: 24px 0 0; border-top: 1px solid var(--outline-var); font-size: 14px; color: var(--text-var); }
+
+  @media (max-width: 640px) {
+    main { padding: 24px 20px 40px; }
+    .hero { flex-direction: column-reverse; align-items: flex-start; gap: 24px; padding: 32px 0; }
+    .hero img { width: 160px; }
+    h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand" role="img" aria-label="PicHarbour">
+    <div class="words"><div class="mask pic"></div><div class="mask harbour"></div></div>
+    <div class="mask waves"></div>
+  </div>
+
+  <div class="hero">
+    <div class="text">
+      <h1>Your phone's photos, safe on your own computer</h1>
+      <p class="lede">PicHarbour backs up the photos and videos on your Android phone to your Windows computer, over your home Wi-Fi. Nothing goes to the cloud, and everyone at home gets their own folder.</p>
+      <a class="download" id="download" href="https://github.com/PrasenjitSkar/picharbour-server/releases/latest/download/PicHarbour-for-Windows.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        Download for Windows
+      </a>
+      <div class="fineprint" id="fineprint">Windows 10 and 11 · free · no admin rights needed</div>
+      <div class="elsewhere">
+        Open this page on your Windows computer to download PicHarbour there.
+        <br><button type="button" id="share">Send this link to my computer</button>
+      </div>
+    </div>
+    <img src="img/logo.png" alt="">
+  </div>
+
+  <section>
+    <h2>Set it up in a minute</h2>
+    <ol class="steps">
+      <li><div><b>Open the download</b><span>If Windows says "Windows protected your PC", click <b style="display:inline">More info</b>, then <b style="display:inline">Run anyway</b>. PicHarbour is new, so Windows doesn't know it yet.</span></div></li>
+      <li><div><b>Choose where photos go, then click Set up</b><span>A PicHarbour folder in your user folder, or anywhere you like, such as a second drive. If Windows asks whether PicHarbour can use the network, click <b style="display:inline">Allow access</b>.</span></div></li>
+      <li><div><b>On your phone, pick this computer</b><span>In the PicHarbour app, go to Settings › Backup destination and choose your computer. The phone has to be on the same Wi-Fi.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="points">
+      <div class="point"><b>Stays at home</b><span>Photos go straight from your phone to your computer. No account to pay for, no storage limit but your drive.</span></div>
+      <div class="point"><b>See everything</b><span>Open PicHarbour on the computer to browse each person's photos, as a timeline by day or folder by folder.</span></div>
+      <div class="point"><b>Runs by itself</b><span>It starts when you sign in to Windows. Backups happen while the computer is on and awake.</span></div>
+      <div class="point"><b>Easy to remove</b><span>Remove it from its Settings any time. Your photos stay where they are.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The phone app</h2>
+    <p style="margin:0;color:var(--text-var)">PicHarbour for Android is in early testing. Ask whoever sent you this page for an invite.</p>
+  </section>
+
+  <footer>
+    PicHarbour · <a href="https://github.com/PrasenjitSkar/picharbour-server/releases">All downloads</a>, including builds for home routers
+  </footer>
+</main>
+<script>
+  // Phones and Macs: say where to open it instead of downloading
+  const ua = navigator.userAgent;
+  if (!/Windows NT/.test(ua) || /Windows Phone/.test(ua)) document.body.classList.add('not-windows');
+  document.getElementById('share').addEventListener('click', async () => {
+    const url = location.href.split('#')[0];
+    try {
+      if (navigator.share) await navigator.share({ title: 'PicHarbour for Windows', url });
+      else { await navigator.clipboard.writeText(url); document.getElementById('share').textContent = 'Link copied'; }
+    } catch (_) {}
+  });
+  // Version and size of the latest release
+  fetch('https://api.github.com/repos/PrasenjitSkar/picharbour-server/releases/latest')
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      const exe = rel && rel.assets.find(a => a.name === 'PicHarbour-for-Windows.exe');
+      if (!exe) return;
+      const mb = Math.round(exe.size / 1048576);
+      document.getElementById('fineprint').textContent =
+        `Version ${rel.tag_name.replace(/^v/, '')} · ${mb} MB · Windows 10 and 11 · free · no admin rights needed`;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
