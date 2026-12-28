@@ -8,8 +8,9 @@ The app uses an online account for signing in, and can save your server's
 address online so your devices can find it away from home. The
 [privacy policy](https://picharbour.web.app/privacy) explains what is saved and why.
 
-The phone app is in early testing, by invitation. To ask for an invite, email
-probabledev@gmail.com.
+The phone app is in early testing. On iPhone and iPad, install it through
+[TestFlight](https://testflight.apple.com/join/aFmJPqS8); places are limited. Android is
+by invitation: email probabledev@gmail.com.
 
 ## On a Windows computer
 
@@ -36,6 +37,28 @@ To update, download the latest version and open it again: it offers to
 update. To remove PicHarbour, use Settings › Remove in its window, or open the
 download again. Your photos are kept either way.
 
+## On a Mac
+
+For Apple silicon and Intel Macs, macOS 12 or later. The app is signed, and checked by Apple.
+
+1. Download **[PicHarbour-for-Mac.zip](https://github.com/PrasenjitSkar/picharbour-server/releases/latest/download/PicHarbour-for-Mac.zip)**
+   and open PicHarbour from your Downloads folder. When your Mac asks whether to
+   open an app downloaded from the internet, click **Open**.
+2. Choose where photos go (the default is a `PicHarbour` folder in Pictures) and
+   click **Set up**. If your Mac asks whether PicHarbour can accept incoming
+   network connections, click **Allow**.
+3. On your phone or iPad, open PicHarbour, sign in and tap **Set up backups**.
+
+PicHarbour copies itself to the Applications folder in your home folder and starts
+when you log in. Backups happen while the Mac is on and awake. Updating and removing
+work as on Windows.
+
+Prefer Terminal? This installs the same app:
+
+```
+curl -fsSL https://github.com/PrasenjitSkar/picharbour-server/releases/latest/download/picharbour-mac.sh | sh
+```
+
 ## On a router
 
 The PicHarbour app downloads the right build for your router and
@@ -47,6 +70,8 @@ USB drive.
 | File | For |
 | --- | --- |
 | `PicHarbour-for-Windows.exe` | Windows 10 and 11, 64-bit (installs itself) |
+| `PicHarbour-for-Mac.zip` | Mac, Apple silicon and Intel (installs itself) |
+| `picharbour-mac.sh` | installs the Mac app from Terminal |
 | `picharbour-server-arm64` | 64-bit ARM (most current routers) |
 | `picharbour-server-armv7` | 32-bit ARM |
 | `picharbour-server-armv5` | older ARM |

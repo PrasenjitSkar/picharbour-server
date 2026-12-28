@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PicHarbour for Windows</title>
-<meta name="description" content="Back up your phone's photos and videos to your own Windows computer, over your home Wi-Fi. Your photos never go to us.">
-<meta property="og:title" content="PicHarbour for Windows">
+<title>PicHarbour for Mac and Windows</title>
+<meta name="description" content="Back up your phone's photos and videos to your own Mac or Windows computer, over your home Wi-Fi. Your photos never go to us.">
+<meta property="og:title" content="PicHarbour for Mac and Windows">
 <meta property="og:description" content="Back up your phone's photos to your own computer, over your home Wi-Fi.">
 <meta property="og:image" content="https://prasenjitskar.github.io/picharbour-server/img/icon-192.png">
 <meta name="theme-color" content="#0B6B62">
@@ -56,11 +56,15 @@
   .download:focus-visible { outline: 3px solid var(--brand-pic); outline-offset: 3px; }
   .download svg { width: 22px; height: 22px; }
   .fineprint { margin-top: 12px; font-size: 14px; color: var(--text-var); min-height: 21px; }
-  .elsewhere { display: none; margin-top: 32px; padding: 16px 20px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); max-width: 34em; }
+  .other { margin-top: 8px; font-size: 15px; }
+  .elsewhere { margin-top: 32px; padding: 16px 20px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); max-width: 34em; }
   .elsewhere button { margin-top: 12px; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font: inherit; font-weight: 600; cursor: pointer; }
-  body.not-windows .elsewhere { display: block; }
-  body.not-windows .download, body.not-windows .fineprint { display: none; }
-  body.not-windows .elsewhere { margin-top: 24px; }
+  /* Which computer this is, set by the script. Without it, both downloads show. */
+  body.windows .hero .for-mac, body.mac .hero .for-windows, body.phone .hero .for-mac, body.phone .hero .for-windows,
+  body.windows .other-windows, body.mac .other-mac, body:not(.windows):not(.mac) .other,
+  body:not(.phone) .elsewhere, body:not(.ios) .get-ios { display: none; }
+  body.mac .setups { display: flex; flex-direction: column-reverse; }
+  section.setup .download { margin-top: 24px; padding: 12px 24px; font-size: 16px; }
 
   h2 { font-size: 24px; font-weight: 600; margin: 0 0 20px; }
   section { padding: 32px 0; border-top: 1px solid var(--outline-var); }
@@ -96,42 +100,67 @@
   <div class="hero">
     <div class="text">
       <h1>Your phone's photos, safe on your own computer</h1>
-      <p class="lede">PicHarbour backs up the photos and videos on your iPhone, iPad or Android phone to your Windows computer, over your home Wi-Fi. Your photos never go to us, and everyone at home gets their own folder.</p>
-      <a class="download" id="download" href="https://github.com/PrasenjitSkar/picharbour-server/releases/latest/download/PicHarbour-for-Windows.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
-        Download for Windows
-      </a>
-      <div class="fineprint" id="fineprint">Windows 10 and 11 · free · no admin rights needed</div>
+      <p class="lede">PicHarbour backs up the photos and videos on your iPhone, iPad or Android phone to your Mac or Windows computer, over your home Wi-Fi. Your photos never go to us, and everyone at home gets their own folder.</p>
+      <div class="for-windows">
+        <a class="download" href="https://github.com/PrasenjitSkar/picharbour-server/releases/latest/download/PicHarbour-for-Windows.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        Download for Windows</a>
+        <div class="fineprint" id="fine-windows">Windows 10 and 11 · free · no admin rights needed</div>
+      </div>
+      <div class="for-mac">
+        <a class="download" href="https://github.com/PrasenjitSkar/picharbour-server/releases/latest/download/PicHarbour-for-Mac.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        Download for Mac</a>
+        <div class="fineprint" id="fine-mac">Apple silicon and Intel · macOS 12 or later · free</div>
+      </div>
+      <div class="other other-mac"><a href="#mac">Have a Mac?</a></div>
+      <div class="other other-windows"><a href="#windows">Have a Windows computer?</a></div>
+      <a class="download get-ios" href="https://testflight.apple.com/join/aFmJPqS8">Get the iPhone and iPad app</a>
       <div class="elsewhere">
-        Open this page on your Windows computer to download PicHarbour there.
+        Your photos go to a computer at home. Open this page there to download PicHarbour for Mac or Windows.
         <br><button type="button" id="share">Send this link to my computer</button>
       </div>
     </div>
     <img src="img/logo.png" alt="">
   </div>
 
-  <section>
-    <h2>Set it up in a minute</h2>
+  <div class="setups">
+  <section class="setup" id="windows">
+    <h2>Set it up on Windows</h2>
     <ol class="steps">
       <li><div><b>Open the download</b><span>If Windows says "Windows protected your PC", click <b style="display:inline">More info</b>, then <b style="display:inline">Run anyway</b>. PicHarbour is new, so Windows doesn't know it yet.</span></div></li>
       <li><div><b>Choose where photos go, then click Set up</b><span>A PicHarbour folder in your user folder, or anywhere you like, such as a second drive. If Windows asks whether PicHarbour can use the network, click <b style="display:inline">Allow access</b>.</span></div></li>
-      <li><div><b>On your phone or iPad, pick this computer</b><span>In the PicHarbour app, sign in, tap <b style="display:inline">Set up backups</b> and choose your computer. It has to be on the same Wi-Fi as the computer.</span></div></li>
+      <li><div><b>On your phone or iPad, pick this computer</b><span>In the <a href="#app">PicHarbour app</a>, sign in, tap <b style="display:inline">Set up backups</b> and choose your computer. It has to be on the same Wi-Fi as the computer.</span></div></li>
     </ol>
+    <a class="download" href="https://github.com/PrasenjitSkar/picharbour-server/releases/latest/download/PicHarbour-for-Windows.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        Download for Windows</a>
   </section>
+
+  <section class="setup" id="mac">
+    <h2>Set it up on a Mac</h2>
+    <ol class="steps">
+      <li><div><b>Open the download</b><span>Open PicHarbour from your Downloads folder. If it's still a zip file, open that first. When your Mac asks whether to open an app downloaded from the internet, click <b style="display:inline">Open</b>.</span></div></li>
+      <li><div><b>Choose where photos go, then click Set up</b><span>A PicHarbour folder in Pictures, or anywhere you like, such as an external drive. If your Mac asks whether PicHarbour can accept incoming network connections, click <b style="display:inline">Allow</b>.</span></div></li>
+      <li><div><b>On your phone or iPad, pick this computer</b><span>In the <a href="#app">PicHarbour app</a>, sign in, tap <b style="display:inline">Set up backups</b> and choose your computer. It has to be on the same Wi-Fi as the computer.</span></div></li>
+    </ol>
+    <a class="download" href="https://github.com/PrasenjitSkar/picharbour-server/releases/latest/download/PicHarbour-for-Mac.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        Download for Mac</a>
+  </section>
+  </div>
 
   <section>
     <h2>What you get</h2>
     <div class="points">
       <div class="point"><b>Your photos stay yours</b><span>They go straight from your phone to your computer. We never get them and can't see them. The only storage limit is your drive.</span></div>
       <div class="point"><b>See everything</b><span>Open PicHarbour on the computer to browse each person's photos, as a timeline by day or folder by folder.</span></div>
-      <div class="point"><b>Runs by itself</b><span>It starts when you sign in to Windows. Backups happen while the computer is on and awake.</span></div>
+      <div class="point"><b>Runs by itself</b><span>It starts when you sign in to the computer. Backups happen while the computer is on and awake.</span></div>
       <div class="point"><b>Easy to remove</b><span>Remove it from its Settings any time. Your photos stay where they are.</span></div>
     </div>
   </section>
 
-  <section>
+  <section id="app">
     <h2>The phone app</h2>
-    <p style="margin:0;color:var(--text-var)">PicHarbour for iPhone, iPad and Android is in early testing, by invitation. On iPhone and iPad it installs through Apple's TestFlight app. To ask for an invite, email <a href="mailto:probabledev@gmail.com">probabledev@gmail.com</a>. While it's in testing, keep your existing backup too.</p>
+    <p style="margin:0 0 12px;color:var(--text-var)"><b>iPhone and iPad:</b> open <a href="https://testflight.apple.com/join/aFmJPqS8">testflight.apple.com/join/aFmJPqS8</a> on the device. It installs through Apple's TestFlight app. Places are limited while it's in testing.</p>
+    <p style="margin:0 0 12px;color:var(--text-var)"><b>Android:</b> by invitation for now. To ask for an invite, email <a href="mailto:probabledev@gmail.com">probabledev@gmail.com</a>.</p>
+    <p style="margin:0;color:var(--text-var)">PicHarbour is still in testing, so keep your existing backup too.</p>
   </section>
 
   <section>
@@ -144,13 +173,16 @@
   </footer>
 </main>
 <script>
-  // Phones and Macs: say where to open it instead of downloading
+  // Which computer this is. iPads say they are Macs, but have a touchscreen.
   const ua = navigator.userAgent;
-  if (!/Windows NT/.test(ua) || /Windows Phone/.test(ua)) document.body.classList.add('not-windows');
+  const ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  const kind = /Windows NT/.test(ua) ? ['windows'] : /Macintosh/.test(ua) && !ipad ? ['mac']
+    : ipad || /iPhone|iPad/.test(ua) ? ['phone', 'ios'] : /Android/.test(ua) ? ['phone'] : [];
+  document.body.classList.add(...kind);
   document.getElementById('share').addEventListener('click', async () => {
     const url = location.href.split('#')[0];
     try {
-      if (navigator.share) await navigator.share({ title: 'PicHarbour for Windows', url });
+      if (navigator.share) await navigator.share({ title: 'PicHarbour for Mac and Windows', url });
       else { await navigator.clipboard.writeText(url); document.getElementById('share').textContent = 'Link copied'; }
     } catch (_) {}
   });
@@ -158,11 +190,14 @@
   fetch('https://api.github.com/repos/PrasenjitSkar/picharbour-server/releases/latest')
     .then(r => r.ok ? r.json() : null)
     .then(rel => {
-      const exe = rel && rel.assets.find(a => a.name === 'PicHarbour-for-Windows.exe');
-      if (!exe) return;
-      const mb = Math.round(exe.size / 1048576);
-      document.getElementById('fineprint').textContent =
-        `Version ${rel.tag_name.replace(/^v/, '')} · ${mb} MB · Windows 10 and 11 · free · no admin rights needed`;
+      if (!rel) return;
+      const show = (id, file, text) => {
+        const a = rel.assets.find(x => x.name === file);
+        if (a) document.getElementById(id).textContent =
+          `Version ${rel.tag_name.replace(/^v/, '')} · ${Math.round(a.size / 1048576)} MB · ${text}`;
+      };
+      show('fine-windows', 'PicHarbour-for-Windows.exe', 'Windows 10 and 11 · free · no admin rights needed');
+      show('fine-mac', 'PicHarbour-for-Mac.zip', 'Apple silicon and Intel · macOS 12 or later · free');
     })
     .catch(() => {});
 </script>
