@@ -1,7 +1,15 @@
 # PicHarbour server builds
 
-Ready-to-run builds of the PicHarbour server. Your phone's photos are kept on
-your own drive. Nothing is sent anywhere else.
+Ready-to-run builds of the PicHarbour server, which keeps the photos and videos
+from your iPhone, iPad or Android phone on your own drive. They go straight from
+your phone to your server. We never get them and can't see them.
+
+The app uses an online account for signing in, and can save your server's
+address online so your devices can find it away from home. The
+[privacy policy](https://picharbour.web.app/privacy) explains what is saved and why.
+
+The phone app is in early testing, by invitation. To ask for an invite, email
+probabledev@gmail.com.
 
 ## On a Windows computer
 
@@ -13,8 +21,8 @@ your own drive. Nothing is sent anywhere else.
 2. PicHarbour opens its setup window. Choose where photos go (the default is a
    `PicHarbour` folder in your user folder) and click **Set up**.
 3. If Windows asks whether PicHarbour can use the network, click **Allow access**.
-4. On your phone, open PicHarbour and go to Settings › Backup destination. It
-   finds the computer on your Wi-Fi.
+4. On your phone or iPad, open PicHarbour, sign in and tap **Set up backups**.
+   It finds the computer on your Wi-Fi.
 
 PicHarbour starts by itself when you sign in to Windows. Backups happen while
 the computer is on and awake. It doesn't need admin rights and installs only
@@ -30,8 +38,8 @@ download again. Your photos are kept either way.
 
 ## On a router
 
-The PicHarbour Android app downloads the right build for your router and
-installs it for you, from Settings › Backup destination. The router needs a
+The PicHarbour app downloads the right build for your router and
+installs it for you, from **Set up backups**. The router needs a
 USB drive.
 
 ## Files in each release
